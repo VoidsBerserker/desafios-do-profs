@@ -1,14 +1,29 @@
 
 h1 {
     text-shadow: 2px 2px 5px red;
-    
+  
+
+}
+
+h2{
+    color:blueviolet;
+    text-shadow: 2px 2px 4px;
+}
+
+h3{
+    text-shadow: 0 0 3px #3fff05;
+}
+
+body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     background: #1a1a1a;
     font-family: 'Arial', sans-serif;
+    color: #fff;
 }
 
 .hover-container {
@@ -23,6 +38,7 @@ h1 {
     display: inline-block;
     position: relative;
     transition: transform 0.3s ease-out;
+    cursor: pointer;
 }
 
 .explosive-text:hover {
@@ -64,14 +80,44 @@ h1 {
         transform: translate(-50%, -50%) scale(1.5);
         opacity: 0;
     }
-
+}
+.shadow-dance-text {
+    font-size: 4rem;
+    color: #fff;
+    text-shadow: 5px 5px 0 #ff005e, 10px 10px 0 #00d4ff;
+    animation: shadow-dance 2s infinite;
 }
 
-h2{
-    color:blueviolet;
-    text-shadow: 2px 2px 4px;
+@keyframes shadow-dance {
+    0%, 100% {
+        text-shadow: 5px 5px 0 #ff005e, 10px 10px 0 #00d4ff;
+    }
+    50% {
+        text-shadow: -5px -5px 0 #00d4ff, -10px -10px 0 #ff005e;
+    }
 }
 
-h3{
-    text-shadow: 0 0 3px #3fff05;
+.spin-text {
+    font-size: 5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 
+        1px 1px 0px #e63946, 
+        2px 2px 0px #f77f00, 
+        3px 3px 0px #fcbf49, 
+        4px 4px 0px #a8dadc, 
+        5px 5px 0px #457b9d;
+    transform: rotateY(0deg);
+    transform-style: preserve-3d;
+    animation: spin-3d 4s infinite linear;
+}
+
+@keyframes spin-3d {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
 }
